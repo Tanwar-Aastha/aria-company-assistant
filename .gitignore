@@ -1,0 +1,32 @@
+.databricks/
+build/
+dist/
+__pycache__/
+*.egg-info
+.venv/
+scratch/**
+!scratch/README.md
+**/explorations/**
+**/!explorations/README.md
+
+# Python environments
+.venv/
+__pycache__/
+*.py[cod]
+
+# Databricks
+.databricks/
+
+# Build artifacts
+dist/
+build/
+*.egg-info/
+
+# Testing and linting
+.pytest_cache/
+.ruff_cache/
+
+# Environment variables
+.env
+.env.*
+!.env.example

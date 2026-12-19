@@ -1,0 +1,50 @@
+# This is a Declarative Automation Bundle definition for aria_company_assistant.
+# See https://docs.databricks.com/dev-tools/bundles/index.html for documentation.
+bundle:
+  name: aria_company_assistant
+  uuid: 98336e69-b4bc-4560-bc50-481428216b7f
+  engine: direct
+
+experimental:
+  skip_name_prefix_for_schema: true
+
+include:
+  - resources/*.yml
+
+artifacts:
+  python_artifact:
+    type: whl
+    build: uv build --wheel
+
+# Variable declarations. These variables are assigned in the dev/prod targets below.
+variables:
+  catalog:
+    description: The catalog to use
+  schema:
+    description: The schema to use
+
+targets:
+  dev:
+    # The default target uses 'mode: development' to create a development copy.
+    # - Deployed resources get prefixed with '[dev my_user_name]'
+    # - Any job schedules and triggers are paused by default.
+    # See also https://docs.databricks.com/dev-tools/bundles/deployment-modes.html.
+    mode: development
+    default: true
+    workspace:
+      host: https://dbc-062058fe-c40d.cloud.databricks.com
+    variables:
+      catalog: aria
+      schema: dev
+  prod:
+    mode: production
+    workspace:
+      host: https://dbc-062058fe-c40d.cloud.databricks.com
+      # We explicitly deploy to /Workspace/Users/tanwaraastha89@gmail.com to make sure we only have a single copy.
+      root_path: /Workspace/Users/tanwaraastha89@gmail.com/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      catalog: aria
+      schema: prod
+    permissions:
+      - user_name: tanwaraastha89@gmail.com
+        level: CAN_MANAGE

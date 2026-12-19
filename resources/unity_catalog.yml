@@ -1,0 +1,18 @@
+resources:
+
+  # Unity Catalog Schema
+  schemas:
+    aria_dev_schema:
+      name: ${var.schema}
+      catalog_name: ${var.catalog}
+      comment: "Development schema for the Aria AI Company Assistant."
+
+
+  # Volume
+  volumes:
+    aria_knowledge_base:
+      name: knowledge_base
+      catalog_name: ${var.catalog}
+      schema_name: ${var.schema}
+      volume_type: MANAGED
+      comment: "Source document storage for Aria AI Company Assistant."
