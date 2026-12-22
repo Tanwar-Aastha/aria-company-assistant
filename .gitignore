@@ -30,3 +30,9 @@ build/
 .env
 .env.*
 !.env.example
+
+# Knowledge-base documents stored in Databricks
+data/knowledge_base/
+
+.DS_Store
+
